@@ -21,8 +21,7 @@
 - `native/modules/wonder_glyphs.cpp`：字形集补充中文界面字形
 - `native/modules/wonder_cjk_codepoints.h`（新增）：512 个 CJK 码点表，由游戏 CNzh 文本与界面标签生成
 
-`native/modules/CMakeLists.txt` 为上游原文未修改；其中只有 `dsmod-wonder` 目标的源码在本仓库内，
-其余游戏目标的源码未收录（与本发布包无关）。
+`native/modules/CMakeLists.txt` 为上游原文未修改；完整源码已收录于 `source/native/`、`source/tools/`、`source/packages/SuperMarioWonder/`、`source/docs/`。
 
 ## 构建模块
 
@@ -53,3 +52,27 @@ Linux x86_64 版用同一 CMake 工程去掉 Android 工具链参数构建。
 将 `package.json`、`dualscreen/manifest.json`、`dualscreen/wonder_font.txt`（内容为
 `FZRuiZHK_Cu:30`）、两个平台的 `010015100B514000.so` 及数据 json 按发布包内目录结构打成 zip，
 即得到 `.dsmod.zip`。包内不含任何游戏资源：美术、字体与文本均在运行时从玩家自己的游戏本体读取。
+
+# 构建说明（完整源码）
+
+本仓库 `source/` 是完整可编译源码：`native/`、`tools/`、`packages/SuperMarioWonder/`、`docs/`
+（上游 igawa6/eden-duo-companions 基线 `62d32c8` 加本汉化/适配改动）。
+只收源码，不收编译过程文件（`.gitignore` 挡构建产物）。
+Ubuntu 本地文件夹与本仓库 main 一致（remote 指向本仓库，工作区干净）。
+
+## 构建模块（仓库根目录执行）
+
+环境：Android NDK 28.2.13676358、CMake + Ninja、C++20；
+`EDEN_SOURCE_ROOT` 指向 Eden Duo 检出（Ubuntu 上为 `/opt/peanuts-work/eden-sdk`，
+提供 DSMod 接口头文件、bc_decoder 与 CPM 缓存）。
+
+```bash
+export PATH=/opt/bananative-env/bin:$PATH
+cmake -S source/native/modules -B build-native-android -G Ninja \
+  -DEDEN_SOURCE_ROOT=/opt/peanuts-work/eden-sdk \
+  -DCMAKE_TOOLCHAIN_FILE=/opt/peanuts-work/android-sdk/ndk/28.2.13676358/build/cmake/android.toolchain.cmake \
+  -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-24 -DANDROID_STL=c++_static \
+  -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DEDEN_ACNH_BUILD_DIAGNOSTICS=OFF
+cmake --build build-native-android --parallel 4 --target dsmod-wonder
+# 产物 build-native-android/010015100B514000.so
+```

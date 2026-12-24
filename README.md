@@ -32,3 +32,13 @@ Peanuts Native / Eden Duo 双屏伴侣（Dual-Screen Companion）的中文汉化
 - 本项目为非官方粉丝汉化，与任天堂无关
 - 游戏本体、密钥请自行从自有设备转储
 - 伴侣原始功能与问题请参考 Peanuts Native 与 eden-duo-companions 上游项目
+
+
+## 完整源码（2026-12-24）
+
+此前仓库只有成品包和部分源码记录，克隆下来编不了。现已补齐完整源码：
+`source/` 下含 `native/`、`tools/`、`packages/SuperMarioWonder/`、`docs/`
+（上游 igawa6/eden-duo-companions 基线 `62d32c8` 加本汉化/适配改动），
+只收源码、不收编译过程文件。构建命令见 `source/BUILD.md`，
+克隆后按命令可直接编译出 `010015100B514000.so`（已实测）。
+Ubuntu 本地源码文件夹与本仓库 main 一致。
